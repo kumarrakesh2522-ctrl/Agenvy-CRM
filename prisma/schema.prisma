@@ -1,0 +1,104 @@
+generator client {
+  provider = "prisma-client-js"
+  engineType = "client"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+enum Role {
+  SUPER_ADMIN
+  MANAGEMENT
+  SALES_MANAGER
+  SALES_EXECUTIVE
+  MARKETING_MANAGER
+  MARKETING_EXECUTIVE
+  EDITING_MANAGER
+  VIDEO_EDITOR
+  DEVELOPMENT_MANAGER
+  WEB_DEVELOPER
+  ACCOUNTS_MANAGER
+  FINANCE_EXECUTIVE
+}
+enum LeadStatus {
+  NEW
+  CONTACTED
+  INTERESTED
+  QUALIFIED
+  PROPOSAL_SENT
+  NEGOTIATION
+  CONVERTED
+  LOST
+}
+model Organization {
+  id      String   @id @default(uuid()) @db.Uuid
+  name    String   @unique
+  users   User[]
+  leads   Lead[]
+  clients Client[]
+}
+model User {
+  id           String       @id @default(uuid()) @db.Uuid
+  orgId        String       @db.Uuid
+  org          Organization @relation(fields: [orgId], references: [id])
+  name         String
+  email        String       @unique
+  passwordHash String
+  role         Role
+  active       Boolean      @default(true)
+  permissions  Json?
+  sessions     Session[]
+  leads        Lead[]
+}
+model Session {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String
+  expiresAt DateTime
+  @@index([userId])
+}
+model Lead {
+  id            String       @id @default(uuid()) @db.Uuid
+  number        Int          @unique @default(autoincrement())
+  orgId         String       @db.Uuid
+  org           Organization @relation(fields: [orgId], references: [id])
+  clientName    String
+  companyName   String?
+  phone         String
+  email         String?
+  location      String?
+  source        String
+  service       String
+  expectedValue Decimal      @db.Decimal(14, 2)
+  assigneeId    String       @db.Uuid
+  assignee      User         @relation(fields: [assigneeId], references: [id])
+  followUpAt    DateTime?
+  status        LeadStatus   @default(NEW)
+  remarks       String?
+  createdAt     DateTime     @default(now())
+  history       LeadHistory[]
+  client        Client?
+  @@unique([orgId, phone])
+  @@index([orgId, status])
+  @@index([assigneeId])
+}
+model LeadHistory {
+  id      String   @id @default(uuid()) @db.Uuid
+  leadId  String   @db.Uuid
+  lead    Lead     @relation(fields: [leadId], references: [id])
+  actorId String   @db.Uuid
+  action  String
+  at      DateTime @default(now())
+  @@index([leadId])
+}
+model Client {
+  id        String       @id @default(uuid()) @db.Uuid
+  orgId     String       @db.Uuid
+  org       Organization @relation(fields: [orgId], references: [id])
+  leadId    String       @unique @db.Uuid
+  lead      Lead         @relation(fields: [leadId], references: [id])
+  name      String
+  active    Boolean      @default(true)
+  createdAt DateTime     @default(now())
+}

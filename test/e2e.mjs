@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+const base = process.env.API ?? 'http://localhost:3000';
+let token;
+const call = async (method, path, body, want = method === 'POST' ? 201 : 200) => {
+  const r = await fetch(base + path, { method, headers: { 'content-type': 'application/json', ...(token && { authorization: `Bearer ${token}` }) }, body: body && JSON.stringify(body) });
+  const j = await r.json();
+  assert.equal(r.status, want, `${method} ${path}: ${JSON.stringify(j)}`);
+  console.log('PASS', method, path.replace(/[0-9a-f-]{36}/, ':id'), r.status);
+  return j;
+};
+await call('GET', '/leads', undefined, 401);
+const login = (email, password) => call('POST', '/auth/login', { email, password });
+token = (await login(process.env.ADMIN_EMAIL, process.env.ADMIN_PASSWORD)).accessToken;
+const lead = { clientName: 'Test Client', phone: '9876543210', source: 'Referral', service: 'SEO', expectedValue: 50000 };
+const { id } = await call('POST', '/leads', lead);
+await call('POST', '/leads', { ...lead, phone: '+919876543210' }, 409);
+await call('POST', `/leads/${id}/convert`, undefined, 400);
+for (const status of ['CONTACTED', 'INTERESTED', 'QUALIFIED', 'PROPOSAL_SENT', 'NEGOTIATION']) await call('PATCH', `/leads/${id}/status`, { status });
+await call('POST', `/leads/${id}/convert`);
+const d = await call('GET', '/dashboard');
+assert.deepEqual([d.totalLeads, d.convertedLeads, d.totalClients, d.conversionPct], [1, 1, 1, 100]);
+const exec = { name: 'Exec', email: 'exec@example.com', password: 'Exec-pass-123', role: 'SALES_EXECUTIVE' };
+await call('POST', '/users', exec);
+token = (await login(exec.email, exec.password)).accessToken;
+await call('GET', `/leads/${id}`, undefined, 404);
+await call('POST', '/users', exec, 403);
+console.log('ALL PASSED');

@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agenvy Enterprise CRM</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Login View -->
+  <main id="login-view" class="auth-shell">
+    <section class="auth-card">
+      <div class="brand">
+        <img src="/agenvy-logo.jpg" alt="Agenvy Logo" class="brand-logo" />
+        <div>
+          <h1><span class="age-black">AGE</span><span class="nvy-orange">NVY</span> Enterprise</h1>
+          <p class="muted">Corporate CRM &amp; Operations Suite</p>
+        </div>
+      </div>
+
+      <form id="login-form" class="stack">
+        <label class="field">
+          <span>Corporate Email</span>
+          <input id="login-email" type="email" autocomplete="email" placeholder="admin@agenvy.local" required />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="login-password" type="password" autocomplete="current-password" placeholder="••••••••••••" required />
+        </label>
+        <p id="login-error" class="error-msg hidden"></p>
+        <button id="login-submit" type="submit" class="btn btn-primary btn-full">Sign In to Workspace</button>
+      </form>
+      <div class="auth-footer muted small-text">
+        <span>Secured with JWT &amp; RBAC</span>
+        <span>IST Enterprise Edition</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Enterprise App View -->
+  <div id="app-view" class="enterprise-shell hidden">
+    <!-- Top Blue Enterprise Bar -->
+    <header class="top-bluebar">
+      <div class="top-blue-left">
+        <button id="btn-home" type="button" class="brand-btn brand-pill-white" title="Deals Dashboard">
+          <img src="/agenvy-logo.jpg" alt="Agenvy Logo" class="brand-logo small" />
+          <span class="brand-copy">
+            <strong class="brand-title"><span class="age-black">AGE</span><span class="nvy-orange">NVY</span> CRM</strong>
+          </span>
+        </button>
+        <div class="zoho-tabs" role="tablist" aria-label="Quick Workspace Tabs">
+          <button type="button" class="top-tab active" data-view="biz-overview">Deals Dashboard</button>
+          <button type="button" class="top-tab" data-view="lead-all">All Leads</button>
+          <button type="button" class="top-tab" data-view="lead-pipeline">Pipeline Board</button>
+          <button type="button" class="top-tab" data-view="biz-clients">Clients</button>
+          <button type="button" class="top-tab" data-view="staff-directory">Staff</button>
+        </div>
+      </div>
+      <div class="top-blue-right">
+        <button id="btn-new-lead" type="button" class="btn btn-light btn-sm">+ New Lead</button>
+        <button id="btn-new-user" type="button" class="btn btn-light-outline btn-sm">+ Add Staff</button>
+        <button id="btn-export-top-excel" type="button" class="btn btn-success btn-sm">Download Excel</button>
+        <div class="user-pill">
+          <span class="status-dot"></span>
+          <span id="current-user-label">Executive</span>
+        </div>
+        <button id="btn-logout" type="button" class="btn btn-light-outline btn-sm">Sign Out</button>
+      </div>
+    </header>
+
+    <div class="workspace-body">
+      <!-- Dark Left Navigation Rail -->
+      <aside class="sidebar">
+        <nav class="sidebar-nav" aria-label="Enterprise Modules">
+          <button type="button" class="side-link active" data-view="biz-overview">
+            <span>Deals Dashboard</span>
+          </button>
+
+          <!-- Business Management Dropdown -->
+          <div class="nav-dropdown" data-module="business">
+            <button type="button" class="nav-trigger side-link" data-toggle="dd-business">
+              <span>Business Management</span>
+              <span class="caret">▾</span>
+            </button>
+            <div id="dd-business" class="dropdown-menu hidden">
+              <button type="button" class="dropdown-item" data-view="biz-overview">Executive Overview</button>
+              <button type="button" class="dropdown-item" data-view="biz-clients">Clients &amp; Accounts</button>
+              <button type="button" class="dropdown-item" data-view="biz-revenue">Revenue &amp; Pipeline (INR)</button>
+              <button type="button" class="dropdown-item" data-view="biz-services">Services &amp; Offerings</button>
+              <button type="button" class="dropdown-item" data-view="biz-targets">Targets &amp; Forecasts</button>
+              <button type="button" class="dropdown-item" data-view="biz-org">Organization Settings</button>
+            </div>
+          </div>
+
+          <!-- Portfolio Management Dropdown -->
+          <div class="nav-dropdown" data-module="portfolio">
+            <button type="button" class="nav-trigger side-link" data-toggle="dd-portfolio">
+              <span>Portfolio Management</span>
+              <span class="caret">▾</span>
+            </button>
+            <div id="dd-portfolio" class="dropdown-menu hidden">
+              <button type="button" class="dropdown-item" data-view="port-overview">Portfolio Overview</button>
+              <button type="button" class="dropdown-item" data-view="port-projects">Active Projects</button>
+              <button type="button" class="dropdown-item" data-view="port-cases">Service Case Studies</button>
+              <button type="button" class="dropdown-item" data-view="port-deliverables">Deliverables &amp; Milestones</button>
+              <button type="button" class="dropdown-item" data-view="port-assets">Client Assets &amp; Brand Kits</button>
+              <button type="button" class="dropdown-item" data-view="port-retainers">Retainers &amp; Contracts</button>
+            </div>
+          </div>
+
+          <!-- Staff Management Dropdown -->
+          <div class="nav-dropdown" data-module="staff">
+            <button type="button" class="nav-trigger side-link" data-toggle="dd-staff">
+              <span>Staff Management</span>
+              <span class="caret">▾</span>
+            </button>
+            <div id="dd-staff" class="dropdown-menu hidden">
+              <button type="button" class="dropdown-item" data-view="staff-directory">Staff Directory</button>
+              <button type="button" class="dropdown-item" data-view="staff-departments">Departments &amp; Teams</button>
+              <button type="button" class="dropdown-item" data-view="staff-roles">Roles &amp; Permissions</button>
+              <button type="button" class="dropdown-item" data-action="open-new-user">+ Add Team Member</button>
+              <button type="button" class="dropdown-item" data-view="staff-attendance">Attendance &amp; Availability</button>
+              <button type="button" class="dropdown-item" data-view="staff-performance">Performance &amp; KPIs</button>
+            </div>
+          </div>
+
+          <!-- Lead Management Dropdown -->
+          <div class="nav-dropdown" data-module="leads">
+            <button type="button" class="nav-trigger side-link" data-toggle="dd-leads">
+              <span>Lead Management</span>
+              <span class="caret">▾</span>
+            </button>
+            <div id="dd-leads" class="dropdown-menu hidden">
+              <button type="button" class="dropdown-item" data-view="lead-all">All Leads</button>
+              <button type="button" class="dropdown-item" data-view="lead-pipeline">Sales Pipeline Board</button>
+              <button type="button" class="dropdown-item" data-action="open-new-lead">+ Add New Lead</button>
+              <button type="button" class="dropdown-item" data-view="lead-followups">Follow-ups &amp; Calls</button>
+              <button type="button" class="dropdown-item" data-view="lead-converted">Converted Leads</button>
+              <button type="button" class="dropdown-item" data-view="lead-lost">Lost &amp; Archived</button>
+            </div>
+          </div>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button id="btn-refresh" type="button" class="btn btn-secondary btn-sm btn-full">Sync Data</button>
+        </div>
+      </aside>
+
+      <!-- Right Main Content Area -->
+      <div class="main-area">
+        <!-- Subheader / Title Bar -->
+        <div class="subbar">
+          <div class="subbar-inner">
+            <div>
+              <strong id="crumb-section" class="page-heading">Deals Dashboard</strong>
+              <span id="crumb-module" class="muted small-text">A comprehensive view on sales metrics</span>
+            </div>
+            <div class="subbar-right">
+              <span class="env-tag">ORG: AGENVY</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Workspace -->
+        <main class="container">
+          <!-- Compact KPI Strip (shown on non-executive views) -->
+          <section id="kpi-strip" class="kpi-grid hidden" aria-label="Summary metrics">
+            <article class="kpi-card">
+              <span class="kpi-label">Total Leads</span>
+              <strong id="kpi-total-leads" class="kpi-value">—</strong>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Converted Leads</span>
+              <strong id="kpi-converted" class="kpi-value">—</strong>
+              <span id="kpi-conversion-pct" class="kpi-sub muted">—</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Total Clients</span>
+              <strong id="kpi-clients" class="kpi-value">—</strong>
+              <span id="kpi-clients-month" class="kpi-sub muted">—</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Open Pipeline (INR)</span>
+              <strong id="kpi-pipeline" class="kpi-value">—</strong>
+            </article>
+          </section>
+
+          <!-- Dynamic Section Content -->
+          <section id="workspace-panels">
+            <!-- 1. Zoho/Pipedrive Deals Dashboard (Mint Green Canvas) -->
+            <div id="panel-executive" class="panel-group mint-canvas">
+              <div class="green-banner">
+                <strong>Deals Dashboard</strong>
+              </div>
+
+              <!-- 4 Enterprise Modules Bar Right on Deals Dashboard -->
+              <div class="dash-modules-bar">
+                <div class="dash-mod-card">
+                  <div class="dash-mod-head">
+                    <span class="mod-badge blue">BUSINESS</span>
+                    <strong>Business Management</strong>
+                  </div>
+                  <select class="dash-mod-select" data-module-nav aria-label="Business Management options">
+                    <option value="">Select Business View...</option>
+                    <option value="biz-overview">Executive Overview</option>
+                    <option value="biz-clients">Clients &amp; Accounts</option>
+                    <option value="biz-revenue">Revenue &amp; Pipeline (INR)</option>
+                    <option value="biz-services">Services &amp; Offerings</option>
+                    <option value="biz-targets">Targets &amp; Forecasts</option>
+                    <option value="biz-org">Organization Settings</option>
+                  </select>
+                </div>
+
+                <div class="dash-mod-card">
+                  <div class="dash-mod-head">
+                    <span class="mod-badge teal">PORTFOLIO</span>
+                    <strong>Portfolio Management</strong>
+                  </div>
+                  <select class="dash-mod-select" data-module-nav aria-label="Portfolio Management options">
+                    <option value="">Select Portfolio View...</option>
+                    <option value="port-overview">Portfolio Overview</option>
+                    <option value="port-projects">Active Projects</option>
+                    <option value="port-cases">Service Case Studies</option>
+                    <option value="port-deliverables">Deliverables &amp; Milestones</option>
+                    <option value="port-assets">Client Assets &amp; Brand Kits</option>
+                    <option value="port-retainers">Retainers &amp; Contracts</option>
+                  </select>
+                </div>
+
+                <div class="dash-mod-card">
+                  <div class="dash-mod-head">
+                    <span class="mod-badge amber">STAFF</span>
+                    <strong>Staff Management</strong>
+                  </div>
+                  <select class="dash-mod-select" data-module-nav aria-label="Staff Management options">
+                    <option value="">Select Staff View...</option>
+                    <option value="staff-directory">Staff Directory</option>
+                    <option value="staff-departments">Departments &amp; Teams</option>
+                    <option value="staff-roles">Roles &amp; Permissions</option>
+                    <option value="action:open-new-user">+ Add Team Member</option>
+                    <option value="staff-attendance">Attendance &amp; Availability</option>
+                    <option value="staff-performance">Performance &amp; KPIs</option>
+                  </select>
+                </div>
+
+                <div class="dash-mod-card">
+                  <div class="dash-mod-head">
+                    <span class="mod-badge purple">LEADS</span>
+                    <strong>Lead Management</strong>
+                  </div>
+                  <select class="dash-mod-select" data-module-nav aria-label="Lead Management options">
+                    <option value="">Select Lead View...</option>
+                    <option value="lead-all">All Leads</option>
+                    <option value="lead-pipeline">Sales Pipeline Board</option>
+                    <option value="action:open-new-lead">+ Add New Lead</option>
+                    <option value="lead-followups">Follow-ups &amp; Calls</option>
+                    <option value="lead-converted">Converted Leads</option>
+                    <option value="lead-lost">Lost &amp; Archived</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="user-filters-bar">
+                <div class="uf-left">
+                  <span class="uf-title">+ User Filters:</span>
+                  <select id="dash-stage" class="input-select sm">
+                    <option value="">All Stages</option>
+                    <option value="NEW">NEW</option>
+                    <option value="CONTACTED">CONTACTED</option>
+                    <option value="INTERESTED">INTERESTED</option>
+                    <option value="QUALIFIED">QUALIFIED</option>
+                    <option value="PROPOSAL_SENT">PROPOSAL_SENT</option>
+                    <option value="NEGOTIATION">NEGOTIATION</option>
+                    <option value="CONVERTED">CONVERTED</option>
+                    <option value="LOST">LOST</option>
+                  </select>
+                  <select id="dash-service" class="input-select sm">
+                    <option value="">All Services</option>
+                  </select>
+                  <select id="dash-source" class="input-select sm">
+                    <option value="">All Sources</option>
+                  </select>
+                </div>
+                <div class="uf-right">
+                  <button id="btn-pie-show-all" type="button" class="btn btn-secondary btn-sm">Reset Filters</button>
+                  <button id="btn-export-pie-excel" type="button" class="btn btn-success btn-sm">Download Excel</button>
+                </div>
+              </div>
+
+              <!-- Top Metrics Row: Speedometer Gauge + 8 Clear KPI Cards -->
+              <div class="deals-top-grid">
+                <article class="card pad gauge-card">
+                  <div class="card-head compact">
+                    <div>
+                      <h2>Conversion Rate</h2>
+                      <p class="muted small-text">% of leads won as clients</p>
+                    </div>
+                  </div>
+                  <div id="gauge-wrap" class="gauge-wrap"></div>
+                  <div class="gauge-scale muted small-text">
+                    <span class="red-text">Low (0-25%)</span>
+                    <span>Average</span>
+                    <span class="green-text">Good (50%+)</span>
+                  </div>
+                </article>
+
+                <div class="deals-kpi-8">
+                  <article class="card metric-card">
+                    <span class="metric-label">Won Revenue (INR)</span>
+                    <strong id="z-won-amount" class="metric-val">₹0</strong>
+                    <span class="metric-sub green-text">Total converted sales</span>
+                  </article>
+                  <article class="card metric-card">
+                    <span class="metric-label">Won Deals</span>
+                    <strong id="z-won-count" class="metric-val">0</strong>
+                    <span class="metric-sub green-text">Converted to clients</span>
+                  </article>
+                  <article class="card metric-card">
+                    <span class="metric-label">Avg Deal Value</span>
+                    <strong id="z-avg-deal" class="metric-val">₹0</strong>
+                    <span class="metric-sub muted">Average per lead</span>
+                  </article>
+                  <article class="card metric-card">
+                    <span class="metric-label">Open Pipeline (INR)</span>
+                    <strong id="z-open-pipeline" class="metric-val">₹0</strong>
+                    <span class="metric-sub muted">Deals in progress</span>
+                  </article>
+                  <article class="card metric-card">
+                    <span class="metric-label">Total Pipeline Value</span>
+                    <strong id="z-total-sales" class="metric-val">₹0</strong>
+                    <span class="metric-sub muted">All leads combined</span>
+                  </article>
+                  <article class="card metric-card">
+                    <span class="metric-label">Active Clients</span>
+                    <strong id="z-total-clients" class="metric-val">0</strong>
+                    <span class="metric-sub muted">Onboarded accounts</span>
+                  </article>
+                  <article class="card metric-card">
+                    <span class="metric-label">Lost Value (INR)</span>
+                    <strong id="z-lost-amount" class="metric-val">₹0</strong>
+                    <span class="metric-sub red-text">Closed as lost</span>
+                  </article>
+                  <article class="card metric-card">
+                    <span class="metric-label">Lost Deals</span>
+                    <strong id="z-lost-count" class="metric-val">0</strong>
+                    <span class="metric-sub red-text">Did not convert</span>
+                  </article>
+                </div>
+              </div>
+
+              <!-- Middle Trend Charts Row -->
+              <div class="deals-charts-grid">
+                <article class="card pad">
+                  <div class="card-head compact">
+                    <div>
+                      <h2>Monthly Sales Trend</h2>
+                      <p class="muted small-text">Revenue won each month (INR)</p>
+                    </div>
+                    <div class="chart-legend-inline">
+                      <span><i class="dot blue"></i>Won Revenue</span>
+                    </div>
+                  </div>
+                  <div id="chart-sales-trend" class="trend-chart-wrap"></div>
+                </article>
+
+                <article class="card pad">
+                  <div class="card-head compact">
+                    <div>
+                      <h2>Deals Created vs Win Rate</h2>
+                      <p class="muted small-text">New leads (bars) vs % won (purple line)</p>
+                    </div>
+                    <div class="chart-legend-inline">
+                      <span><i class="dot green"></i>New Leads</span>
+                      <span><i class="dot purple"></i>Win Rate %</span>
+                    </div>
+                  </div>
+                  <div id="chart-deals-winrate" class="trend-chart-wrap"></div>
+                </article>
+              </div>
+
+              <!-- Interactive Pie Chart + Tick-to-Filter Data Below -->
+              <div class="deals-bottom-grid">
+                <article class="card pad">
+                  <div class="card-head compact">
+                    <div>
+                      <h2>Pipeline &amp; Source Breakdown (Pie Chart)</h2>
+                      <p class="muted small-text">Tick any slice to filter records below</p>
+                    </div>
+                    <select id="pie-dimension" class="input-select sm" aria-label="Pie dimension">
+                      <option value="status">By Stage</option>
+                      <option value="source">By Source</option>
+                      <option value="service">By Service</option>
+                    </select>
+                  </div>
+                  <div class="pie-layout">
+                    <div id="pie-chart-wrap" class="pie-chart-wrap"></div>
+                    <div id="pie-legend" class="pie-legend"></div>
+                  </div>
+                </article>
+
+                <article id="pie-data-card" class="card table-card">
+                  <div class="card-head pad-head">
+                    <div>
+                      <h2 id="pie-data-title">All Dashboard Data</h2>
+                      <p id="pie-data-subtitle" class="muted small-text">Tick slices in the pie chart to filter records</p>
+                    </div>
+                    <div class="pie-controls">
+                      <button id="btn-export-table-excel" type="button" class="btn btn-success btn-sm">Download Excel</button>
+                      <button id="btn-export-bottom-excel" type="button" class="hidden">Excel</button>
+                    </div>
+                  </div>
+                  <div class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Lead ID</th>
+                          <th>Client / Company</th>
+                          <th>Phone</th>
+                          <th>Service</th>
+                          <th>Source</th>
+                          <th>Value (INR)</th>
+                          <th>Status</th>
+                          <th>Created</th>
+                        </tr>
+                      </thead>
+                      <tbody id="pie-data-tbody">
+                        <tr><td colspan="8" class="empty-cell">Loading dashboard data...</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+        <!-- 2. Leads Table Panel (used by lead-all, lead-followups, lead-converted, lead-lost) -->
+        <div id="panel-leads" class="panel-group hidden">
+          <section class="toolbar card">
+            <div class="toolbar-row">
+              <input id="filter-q" type="search" class="input-search" placeholder="Search by client, company, phone, or email..." />
+              <select id="filter-status" class="input-select" aria-label="Filter by status">
+                <option value="">All Statuses</option>
+                <option value="NEW">NEW</option>
+                <option value="CONTACTED">CONTACTED</option>
+                <option value="INTERESTED">INTERESTED</option>
+                <option value="QUALIFIED">QUALIFIED</option>
+                <option value="PROPOSAL_SENT">PROPOSAL_SENT</option>
+                <option value="NEGOTIATION">NEGOTIATION</option>
+                <option value="CONVERTED">CONVERTED</option>
+                <option value="LOST">LOST</option>
+              </select>
+              <button id="btn-leads-excel" type="button" class="btn btn-success btn-sm">Download Excel</button>
+              <button id="btn-leads-add" type="button" class="btn btn-primary btn-sm">+ New Lead</button>
+            </div>
+          </section>
+
+          <section class="card table-card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Lead ID</th>
+                    <th>Client / Company</th>
+                    <th>Phone</th>
+                    <th>Service</th>
+                    <th>Source</th>
+                    <th>Value (INR)</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="leads-tbody">
+                  <tr><td colspan="9" class="empty-cell">Loading leads...</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pagination">
+              <span id="page-info" class="muted small-text">0 leads</span>
+              <div class="pagination-btns">
+                <button id="btn-prev" type="button" class="btn btn-secondary btn-sm" disabled>Previous</button>
+                <button id="btn-next" type="button" class="btn btn-secondary btn-sm" disabled>Next</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- 3. Kanban Pipeline Board Panel -->
+        <div id="panel-pipeline" class="panel-group hidden">
+          <div id="kanban-board" class="kanban-board"></div>
+        </div>
+
+        <!-- 4. Generic Enterprise Data / Module View Panel (Business, Portfolio, Staff sub-views) -->
+        <div id="panel-module" class="panel-group hidden">
+          <article class="card pad">
+            <div class="card-head">
+              <div>
+                <h2 id="module-title">Module View</h2>
+                <p id="module-subtitle" class="muted small-text"></p>
+              </div>
+              <div id="module-actions"></div>
+            </div>
+            <div id="module-body"></div>
+          </article>
+        </div>
+      </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Lead Modal -->
+  <div id="modal-lead" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-lead-title">
+    <div class="modal-backdrop" data-close="modal-lead"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="modal-lead-title">New Lead</h2>
+        <button type="button" class="icon-btn" data-close="modal-lead" aria-label="Close">&times;</button>
+      </div>
+      <form id="lead-form" class="form-grid">
+        <label class="field">
+          <span>Client Name *</span>
+          <input name="clientName" type="text" minlength="2" required />
+        </label>
+        <label class="field">
+          <span>Phone (Indian Mobile) *</span>
+          <input name="phone" type="text" placeholder="9876543210 or +919876543210" required />
+        </label>
+        <label class="field">
+          <span>Company Name</span>
+          <input name="companyName" type="text" />
+        </label>
+        <label class="field">
+          <span>Email</span>
+          <input name="email" type="email" />
+        </label>
+        <label class="field">
+          <span>Source *</span>
+          <input name="source" type="text" placeholder="Referral, Website, LinkedIn..." required />
+        </label>
+        <label class="field">
+          <span>Service *</span>
+          <input name="service" type="text" placeholder="SEO, Web Dev, Video Editing..." required />
+        </label>
+        <label class="field">
+          <span>Expected Value (INR) *</span>
+          <input name="expectedValue" type="number" min="0" step="0.01" required />
+        </label>
+        <label class="field">
+          <span>Location</span>
+          <input name="location" type="text" />
+        </label>
+        <label class="field span-2">
+          <span>Follow-up Date &amp; Time</span>
+          <input name="followUpAt" type="datetime-local" />
+        </label>
+        <label class="field span-2">
+          <span>Remarks</span>
+          <textarea name="remarks" rows="2"></textarea>
+        </label>
+        <p id="lead-form-error" class="error-msg span-2 hidden"></p>
+        <div class="modal-footer span-2">
+          <button type="button" class="btn btn-secondary" data-close="modal-lead">Cancel</button>
+          <button id="lead-form-submit" type="submit" class="btn btn-primary">Create Lead</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lead Detail Modal -->
+  <div id="modal-detail" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal-backdrop" data-close="modal-detail"></div>
+    <div class="modal-panel wide">
+      <div class="modal-header">
+        <div>
+          <span id="detail-lead-id" class="muted small-text">LD-000000</span>
+          <h2 id="detail-title">Lead Details</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close="modal-detail" aria-label="Close">&times;</button>
+      </div>
+      <div class="detail-body">
+        <div id="detail-meta" class="detail-grid"></div>
+        <div id="detail-actions" class="detail-actions"></div>
+        <p id="detail-error" class="error-msg hidden"></p>
+        <div class="history-section">
+          <h3>Activity History</h3>
+          <ul id="detail-history" class="history-list"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- New User Modal (Super Admin) -->
+  <div id="modal-user" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-user-title">
+    <div class="modal-backdrop" data-close="modal-user"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="modal-user-title">Add Staff Member</h2>
+        <button type="button" class="icon-btn" data-close="modal-user" aria-label="Close">&times;</button>
+      </div>
+      <form id="user-form" class="stack">
+        <label class="field">
+          <span>Full Name *</span>
+          <input name="name" type="text" minlength="2" required />
+        </label>
+        <label class="field">
+          <span>Corporate Email *</span>
+          <input name="email" type="email" required />
+        </label>
+        <label class="field">
+          <span>Password (10+ chars) *</span>
+          <input name="password" type="password" minlength="10" maxlength="72" required />
+        </label>
+        <label class="field">
+          <span>Enterprise Role *</span>
+          <select name="role" required>
+            <option value="SALES_EXECUTIVE">SALES_EXECUTIVE</option>
+            <option value="SALES_MANAGER">SALES_MANAGER</option>
+            <option value="MANAGEMENT">MANAGEMENT</option>
+            <option value="SUPER_ADMIN">SUPER_ADMIN</option>
+            <option value="MARKETING_MANAGER">MARKETING_MANAGER</option>
+            <option value="MARKETING_EXECUTIVE">MARKETING_EXECUTIVE</option>
+            <option value="EDITING_MANAGER">EDITING_MANAGER</option>
+            <option value="VIDEO_EDITOR">VIDEO_EDITOR</option>
+            <option value="DEVELOPMENT_MANAGER">DEVELOPMENT_MANAGER</option>
+            <option value="WEB_DEVELOPER">WEB_DEVELOPER</option>
+            <option value="ACCOUNTS_MANAGER">ACCOUNTS_MANAGER</option>
+            <option value="FINANCE_EXECUTIVE">FINANCE_EXECUTIVE</option>
+          </select>
+        </label>
+        <p id="user-form-error" class="error-msg hidden"></p>
+        <p id="user-form-success" class="success-msg hidden"></p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="modal-user">Close</button>
+          <button type="submit" class="btn btn-primary">Create Staff</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Staff Modal (Super Admin) -->
+  <div id="modal-edit-user" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-edit-user-title">
+    <div class="modal-backdrop" data-close="modal-edit-user"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="modal-edit-user-title">Edit Staff Member</h2>
+        <button type="button" class="icon-btn" data-close="modal-edit-user" aria-label="Close">&times;</button>
+      </div>
+      <form id="edit-user-form" class="stack">
+        <label class="field">
+          <span>Full Name *</span>
+          <input name="name" type="text" minlength="2" required />
+        </label>
+        <label class="field">
+          <span>Enterprise Role *</span>
+          <select name="role" required>
+            <option value="SALES_EXECUTIVE">SALES_EXECUTIVE</option>
+            <option value="SALES_MANAGER">SALES_MANAGER</option>
+            <option value="MANAGEMENT">MANAGEMENT</option>
+            <option value="SUPER_ADMIN">SUPER_ADMIN</option>
+            <option value="MARKETING_MANAGER">MARKETING_MANAGER</option>
+            <option value="MARKETING_EXECUTIVE">MARKETING_EXECUTIVE</option>
+            <option value="EDITING_MANAGER">EDITING_MANAGER</option>
+            <option value="VIDEO_EDITOR">VIDEO_EDITOR</option>
+            <option value="DEVELOPMENT_MANAGER">DEVELOPMENT_MANAGER</option>
+            <option value="WEB_DEVELOPER">WEB_DEVELOPER</option>
+            <option value="ACCOUNTS_MANAGER">ACCOUNTS_MANAGER</option>
+            <option value="FINANCE_EXECUTIVE">FINANCE_EXECUTIVE</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>New Password (optional, 10+ chars)</span>
+          <input name="password" type="password" minlength="10" maxlength="72" placeholder="Leave blank to keep current password" />
+        </label>
+        <label class="check-field">
+          <input name="active" type="checkbox" checked />
+          <span>Active Account</span>
+        </label>
+        <div class="perm-box">
+          <span class="perm-title">CRM Module Access (Admin Control)</span>
+          <div class="perm-grid">
+            <label class="check-field"><input name="perm_business" type="checkbox" checked /><span>Business Mgmt</span></label>
+            <label class="check-field"><input name="perm_portfolio" type="checkbox" checked /><span>Portfolio Mgmt</span></label>
+            <label class="check-field"><input name="perm_staff" type="checkbox" /><span>Staff Mgmt</span></label>
+            <label class="check-field"><input name="perm_leads" type="checkbox" checked /><span>Lead Mgmt</span></label>
+            <label class="check-field"><input name="perm_export" type="checkbox" checked /><span>Excel Download</span></label>
+            <label class="check-field"><input name="perm_edit" type="checkbox" /><span>Edit / Activity</span></label>
+          </div>
+        </div>
+        <p id="edit-user-error" class="error-msg hidden"></p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="modal-edit-user">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Client / Portfolio Project Modal -->
+  <div id="modal-edit-client" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-edit-client-title">
+    <div class="modal-backdrop" data-close="modal-edit-client"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="modal-edit-client-title">Edit Client / Project</h2>
+        <button type="button" class="icon-btn" data-close="modal-edit-client" aria-label="Close">&times;</button>
+      </div>
+      <form id="edit-client-form" class="stack">
+        <label class="field">
+          <span>Client / Account Name *</span>
+          <input name="name" type="text" minlength="2" required />
+        </label>
+        <label class="check-field">
+          <input name="active" type="checkbox" checked />
+          <span>Active Account / Delivery</span>
+        </label>
+        <p id="edit-client-error" class="error-msg hidden"></p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="modal-edit-client">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Business / Portfolio Card Modal -->
+  <div id="modal-edit-card" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-edit-card-title">
+    <div class="modal-backdrop" data-close="modal-edit-card"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="modal-edit-card-title">Edit Item</h2>
+        <button type="button" class="icon-btn" data-close="modal-edit-card" aria-label="Close">&times;</button>
+      </div>
+      <form id="edit-card-form" class="stack">
+        <label class="field">
+          <span>Title *</span>
+          <input name="title" type="text" minlength="2" required />
+        </label>
+        <label class="field">
+          <span>Category / Tag *</span>
+          <input name="tag" type="text" required />
+        </label>
+        <label class="field">
+          <span>Description *</span>
+          <textarea name="desc" rows="3" required></textarea>
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="modal-edit-card">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Activity Modal (Admin) -->
+  <div id="modal-activity" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-activity-title">
+    <div class="modal-backdrop" data-close="modal-activity"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="modal-activity-title">Add Activity</h2>
+        <button type="button" class="icon-btn" data-close="modal-activity" aria-label="Close">&times;</button>
+      </div>
+      <form id="activity-form" class="stack">
+        <label class="field">
+          <span>Activity / Update Note *</span>
+          <textarea name="note" rows="3" minlength="2" placeholder="Enter activity details, meeting notes, or status update..." required></textarea>
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="modal-activity">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Activity</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

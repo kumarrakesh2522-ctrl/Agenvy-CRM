@@ -1,0 +1,12 @@
+CREATE TYPE "Role" AS ENUM ('SUPER_ADMIN','MANAGEMENT','SALES_MANAGER','SALES_EXECUTIVE','MARKETING_MANAGER','MARKETING_EXECUTIVE','EDITING_MANAGER','VIDEO_EDITOR','DEVELOPMENT_MANAGER','WEB_DEVELOPER','ACCOUNTS_MANAGER','FINANCE_EXECUTIVE');
+CREATE TYPE "LeadStatus" AS ENUM ('NEW','CONTACTED','INTERESTED','QUALIFIED','PROPOSAL_SENT','NEGOTIATION','CONVERTED','LOST');
+CREATE TABLE "Organization" ("id" uuid PRIMARY KEY, "name" text NOT NULL UNIQUE);
+CREATE TABLE "User" ("id" uuid PRIMARY KEY, "orgId" uuid NOT NULL REFERENCES "Organization", "name" text NOT NULL, "email" text NOT NULL UNIQUE, "passwordHash" text NOT NULL, "role" "Role" NOT NULL, "active" boolean NOT NULL DEFAULT true);
+CREATE TABLE "Session" ("id" uuid PRIMARY KEY, "userId" uuid NOT NULL REFERENCES "User" ON DELETE CASCADE, "tokenHash" text NOT NULL, "expiresAt" timestamp(3) NOT NULL);
+CREATE INDEX ON "Session" ("userId");
+CREATE TABLE "Lead" ("id" uuid PRIMARY KEY, "number" serial UNIQUE, "orgId" uuid NOT NULL REFERENCES "Organization", "clientName" text NOT NULL, "companyName" text, "phone" text NOT NULL, "email" text, "location" text, "source" text NOT NULL, "service" text NOT NULL, "expectedValue" numeric(14,2) NOT NULL CHECK ("expectedValue" >= 0), "assigneeId" uuid NOT NULL REFERENCES "User", "followUpAt" timestamp(3), "status" "LeadStatus" NOT NULL DEFAULT 'NEW', "remarks" text, "createdAt" timestamp(3) NOT NULL DEFAULT (now() AT TIME ZONE 'utc'), UNIQUE ("orgId", "phone"));
+CREATE INDEX ON "Lead" ("orgId", "status");
+CREATE INDEX ON "Lead" ("assigneeId");
+CREATE TABLE "LeadHistory" ("id" uuid PRIMARY KEY, "leadId" uuid NOT NULL REFERENCES "Lead", "actorId" uuid NOT NULL, "action" text NOT NULL, "at" timestamp(3) NOT NULL DEFAULT (now() AT TIME ZONE 'utc'));
+CREATE INDEX ON "LeadHistory" ("leadId");
+CREATE TABLE "Client" ("id" uuid PRIMARY KEY, "orgId" uuid NOT NULL REFERENCES "Organization", "leadId" uuid NOT NULL UNIQUE REFERENCES "Lead", "name" text NOT NULL, "active" boolean NOT NULL DEFAULT true, "createdAt" timestamp(3) NOT NULL DEFAULT (now() AT TIME ZONE 'utc'));
