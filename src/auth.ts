@@ -25,7 +25,7 @@ export class AuthController {
 
   private async issue(userId: string, sid: string = randomUUID()) {
     const secret = randomBytes(32).toString('hex');
-    const data = { tokenHash: hash(secret), expiresAt: new Date(Date.now() + 7 * 864e5) };
+    const data = { tokenHash: hash(secret), expiresAt: new Date(Date.now() + 365 * 864e5) };
     await this.db.session.upsert({ where: { id: sid }, update: data, create: { id: sid, userId, ...data } });
     return { accessToken: await this.jwt.signAsync({ sub: userId, sid }), refreshToken: `${sid}.${secret}` };
   }

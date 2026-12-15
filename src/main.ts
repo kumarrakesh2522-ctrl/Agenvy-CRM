@@ -14,7 +14,7 @@ const secret = process.env.JWT_SECRET;
 if (!secret || secret.length < 32) throw new Error('JWT_SECRET must be 32+ characters');
 
 @Module({
-  imports: [JwtModule.register({ secret, signOptions: { expiresIn: '15m' } }), ThrottlerModule.forRoot([{ ttl: 60000, limit: 100 }])],
+  imports: [JwtModule.register({ secret, signOptions: { expiresIn: '30d' } }), ThrottlerModule.forRoot([{ ttl: 60000, limit: 100 }])],
   controllers: [AuthController, LeadsController],
   providers: [Db, { provide: APP_GUARD, useClass: AuthGuard }],
 })

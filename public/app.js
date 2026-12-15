@@ -1773,6 +1773,9 @@
   });
 
   // Boot
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
   if (state.accessToken) {
     loadMe()
       .then(() => {
